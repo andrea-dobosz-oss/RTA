@@ -7,15 +7,59 @@ resources:
     dependencies: 
       - path: /RTA/src
         type: javaClasspath
-  - name: 'Compound Tests'
-    resources: 
-  - name: Datasets
-    resources: 
-  - name: Results
-    resources: 
-  - name: Schedules
-    resources: 
-  - name: Tests
-    resources: 
+  - name: Cycle.recdata
+  - name: Cycle.recsession
+    type: com.ibm.rational.test.lt.recsession
+    dependencies: 
+      - path: /RTA/Cycle.recdata
+        type: recsessionRecdata
+  - name: Cycle.testsuite
+    type: com.ibm.rational.test.lt.test
+    version: 11.0.8.0
+    properties: 
+      features: 'com.ibm.rational.test.lt.feature.lt,com.ibm.rational.test.lt.feature.mobileweb'
+      type: com.ibm.rational.test.lt.lttest
+      uid: A1F1F9568D112210C891B56563333236
+    dependencies: 
+      - path: /RTA/Cycle.recsession
+        type: testRecsession
+      - path: /RTA/encycle_com_e82.ma
+        type: test#moeb.applicationPackage
+  - name: Cycle_1797428740569.stats
+    type: com.ibm.rational.test.lt.stats.session
+    properties: 
+      startTime: 1797428740569
+      tags: 
+      testId: A1F1F9568D112210C891B56563333236
+      testName: Cycle
+    dependencies: 
+      - path: /RTA/Cycle.testsuite
+        type: statsSessionTest
+      - path: /RTA/Cycle_1797428740569.xmoebreport
+        type: statsSessionAsset
+      - path: /RTA/Cycle_1797428740569_orch!system.mstats
+        type: statsSessionStore
+      - path: /RTA/Cycle_1797428740569_orch!system.rstats
+        type: statsSessionStore
+      - path: /RTA/Cycle_1797428740569_perf!localhost.mstats
+        type: statsSessionStore
+      - path: /RTA/Cycle_1797428740569_perf!localhost.rstats
+        type: statsSessionStore
+      - path: /RTA/Cycle_1797428766155.executiondlr
+        type: statsSessionAsset
+  - name: Cycle_1797428740569.xmoebreport
+  - name: Cycle_1797428740569_orch!system.mstats
+  - name: Cycle_1797428740569_orch!system.rstats
+    type: com.ibm.rational.test.lt.stats.raw
+  - name: Cycle_1797428740569_perf!localhost.mstats
+  - name: Cycle_1797428740569_perf!localhost.rstats
+    type: com.ibm.rational.test.lt.stats.raw
+  - name: Cycle_1797428766155.executiondlr
+  - name: encycle_com_e82.ma
+    type: moeb.applicationPackage
   - name: src
     resources: 
+      - name: test
+        resources: 
+          - name: Cycle_Test_A1F1F9568D112210C891B56563333236.java
+            type: com.ibm.rational.test.lt.generatedCode
