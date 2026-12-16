@@ -55,6 +55,36 @@ resources:
   - name: Cycle_1797428740569_perf!localhost.rstats
     type: com.ibm.rational.test.lt.stats.raw
   - name: Cycle_1797428766155.executiondlr
+  - name: Cycle_1797430083858.stats
+    type: com.ibm.rational.test.lt.stats.session
+    properties: 
+      startTime: 1797430083858
+      tags: 
+      testId: A1F1F9568D112210C891B56563333236
+      testName: Cycle
+    dependencies: 
+      - path: /RTA/Cycle.testsuite
+        type: statsSessionTest
+      - path: /RTA/Cycle_1797430083858.xmoebreport
+        type: statsSessionAsset
+      - path: /RTA/Cycle_1797430083858_orch!system.mstats
+        type: statsSessionStore
+      - path: /RTA/Cycle_1797430083858_orch!system.rstats
+        type: statsSessionStore
+      - path: /RTA/Cycle_1797430083858_perf!localhost.mstats
+        type: statsSessionStore
+      - path: /RTA/Cycle_1797430083858_perf!localhost.rstats
+        type: statsSessionStore
+      - path: /RTA/Cycle_1797430095952.executiondlr
+        type: statsSessionAsset
+  - name: Cycle_1797430083858.xmoebreport
+  - name: Cycle_1797430083858_orch!system.mstats
+  - name: Cycle_1797430083858_orch!system.rstats
+    type: com.ibm.rational.test.lt.stats.raw
+  - name: Cycle_1797430083858_perf!localhost.mstats
+  - name: Cycle_1797430083858_perf!localhost.rstats
+    type: com.ibm.rational.test.lt.stats.raw
+  - name: Cycle_1797430095952.executiondlr
   - name: encycle_com_e82.ma
     type: moeb.applicationPackage
   - name: src
