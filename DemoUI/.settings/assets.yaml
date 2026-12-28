@@ -11,6 +11,12 @@ resources:
     resources: 
   - name: Datasets
     resources: 
+      - name: perf.csv
+        type: com.ibm.rational.test.lt.datapool
+        dependencies: 
+          - path: /DemoUI/Datasets/perf.csv.metadata
+            type: datasetMetadata
+      - name: perf.csv.metadata
   - name: DevOps_Loop_90f.ma
     type: moeb.applicationPackage
   - name: 'Health demo.recdata'
@@ -321,6 +327,33 @@ resources:
       - name: Maps1_1796054679863_perf!localhost.rstats
         type: com.ibm.rational.test.lt.stats.raw
       - name: Maps1_1796054680934.executiondlr
+      - name: perf_1798473487885.stats
+        type: com.ibm.rational.test.lt.stats.session
+        properties: 
+          startTime: 1798473487885
+          tags: 
+          testId: A1F202D657984300FD4EE13366316466
+          testName: perf
+        dependencies: 
+          - path: /DemoUI/Results/perf_1798473487885_orch!system.mstats
+            type: statsSessionStore
+          - path: /DemoUI/Results/perf_1798473487885_orch!system.rstats
+            type: statsSessionStore
+          - path: /DemoUI/Results/perf_1798473487885_perf!localhost.mstats
+            type: statsSessionStore
+          - path: /DemoUI/Results/perf_1798473487885_perf!localhost.rstats
+            type: statsSessionStore
+          - path: /DemoUI/Results/perf_1798473490189.executiondlr
+            type: statsSessionAsset
+          - path: /DemoUI/perf.testsuite
+            type: statsSessionTest
+      - name: perf_1798473487885_orch!system.mstats
+      - name: perf_1798473487885_orch!system.rstats
+        type: com.ibm.rational.test.lt.stats.raw
+      - name: perf_1798473487885_perf!localhost.mstats
+      - name: perf_1798473487885_perf!localhost.rstats
+        type: com.ibm.rational.test.lt.stats.raw
+      - name: perf_1798473490189.executiondlr
   - name: Testapp1.recdata
   - name: Testapp1.recsession
     type: com.ibm.rational.test.lt.recsession
@@ -383,30 +416,55 @@ resources:
         dependencies: 
           - path: /DemoUI/Tests/maps1.recdata
             type: recsessionRecdata
+      - name: perf_schedule.testsuite
+        type: com.ibm.rational.test.lt.schedule
+        version: 12.0.0.0
+        properties: 
+          description: 'Stages:
+
+	users=5; duration=1 minutes
+
+User Group 1: Group Size 100.0 percent
+
+	Test(s): perf
+
+'
+          name: perf_schedule
+          type: com.ibm.rational.test.common.schedule.Schedule
+          uid: A1F202D7D64D48C0FD4EE13366316466
+        dependencies: 
+          - path: /DemoUI/perf.testsuite
+            type: scheduleInvokedTest
   - name: iOSHealth_395.ma
     type: moeb.applicationPackage
   - name: iOSMaps_4a8.ma
     type: moeb.applicationPackage
   - name: ium_TestApp_f04.ma
     type: moeb.applicationPackage
-  - name: maps1(2).recdata
-  - name: maps1(2).recsession
-    type: com.ibm.rational.test.lt.recsession
-    dependencies: 
-      - path: /DemoUI/maps1(2).recdata
-        type: recsessionRecdata
   - name: maps1.recdata
   - name: maps1.recsession
     type: com.ibm.rational.test.lt.recsession
     dependencies: 
       - path: /DemoUI/maps1.recdata
         type: recsessionRecdata
-  - name: prova(2).recdata
-  - name: prova(2).recsession
+  - name: perf.recdata
+  - name: perf.recsession
     type: com.ibm.rational.test.lt.recsession
     dependencies: 
-      - path: /DemoUI/prova(2).recdata
+      - path: /DemoUI/perf.recdata
         type: recsessionRecdata
+  - name: perf.testsuite
+    type: com.ibm.rational.test.lt.test
+    version: 12.0.0.0
+    properties: 
+      features: 'com.ibm.rational.test.lt.feature.lt,com.ibm.rational.test.lt.feature.http'
+      type: com.ibm.rational.test.lt.lttest
+      uid: A1F202D657984300FD4EE13366316466
+    dependencies: 
+      - path: /DemoUI/Datasets/perf.csv
+        type: testDatapool
+      - path: /DemoUI/perf.recsession
+        type: testRecsession
   - name: src
     resources: 
       - name: test
@@ -418,4 +476,6 @@ resources:
           - name: Loop1_Test_A1F1F21A9E4D65E0EA9DE13932326331.java
             type: com.ibm.rational.test.lt.generatedCode
           - name: Maps1_Test_A1F1ECD79A74B6A0DC2FE53931353063.java
+            type: com.ibm.rational.test.lt.generatedCode
+          - name: Perf_Test_A1F202D657984300FD4EE13366316466.java
             type: com.ibm.rational.test.lt.generatedCode
